@@ -45,8 +45,12 @@ export default function ContactForm() {
 
   // Mask Phone Input Typing
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const originalSelectionStart = input.selectionStart || 0;
+    const valueBefore = input.value;
+
     // Only allow digits
-    const digits = e.target.value.replace(/\D/g, '');
+    const digits = valueBefore.replace(/\D/g, '');
     
     // Limit to country code length
     const limitedDigits = digits.slice(0, phoneCountry.length);
@@ -64,6 +68,32 @@ export default function ContactForm() {
     }
     
     setPhoneNumber(formatted);
+
+    // Calculate selection start position to prevent cursor jumping
+    let digitsBeforeCursor = 0;
+    for (let i = 0; i < originalSelectionStart; i++) {
+      if (/\d/.test(valueBefore[i])) {
+        digitsBeforeCursor++;
+      }
+    }
+
+    let newSelectionStart = 0;
+    let formattedDigitsCount = 0;
+    for (let i = 0; i < formatted.length; i++) {
+      if (formattedDigitsCount < digitsBeforeCursor) {
+        newSelectionStart = i + 1;
+        if (/\d/.test(formatted[i])) {
+          formattedDigitsCount++;
+        }
+      } else {
+        break;
+      }
+    }
+
+    // Restore cursor position in the next tick
+    requestAnimationFrame(() => {
+      input.setSelectionRange(newSelectionStart, newSelectionStart);
+    });
   };
 
   // Reset phone when changing country
@@ -75,7 +105,7 @@ export default function ContactForm() {
     const tempErrors: Record<string, string> = {};
     
     // Name validation
-    const nameRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑçÇüÜïÏ\s\-\']+$/;
+    const nameRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑçÇüÜïÏàÀèÈùÙâÂêÊîÎôÔûÛëËÿŸãÃõÕ\s\-\']+$/;
     if (!firstName.trim()) {
       tempErrors.firstName = t('errors.required');
     } else if (firstName.length < 2 || firstName.length > 50 || !nameRegex.test(firstName)) {
@@ -245,7 +275,7 @@ export default function ContactForm() {
                     const selected = countries.find(c => c.code === e.target.value);
                     if (selected) setPhoneCountry(selected);
                   }}
-                  className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-3 text-sm font-semibold text-gray-700 dark:text-gray-200 outline-none"
+                  className="w-24 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-3 text-sm font-semibold text-gray-700 dark:text-gray-200 outline-none"
                 >
                   {countries.map(c => (
                     <option key={c.code} value={c.code}>

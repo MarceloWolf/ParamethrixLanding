@@ -54,14 +54,15 @@ export async function POST(request: Request) {
       where: { userId }
     });
 
-    for (const entry of history) {
-      const isRepeated = await bcrypt.compare(newPassword, entry.passwordHash);
-      if (isRepeated) {
-        return NextResponse.json(
-          { error: 'No puedes reutilizar contraseñas anteriores ni la clave temporal provista por el sistema. Por favor introduzca una contraseña nueva.' },
-          { status: 400 }
-        );
-      }
+    const results = await Promise.all(
+      history.map((entry) => bcrypt.compare(newPassword, entry.passwordHash))
+    );
+
+    if (results.some((isRepeated) => isRepeated)) {
+      return NextResponse.json(
+        { error: 'No puedes reutilizar contraseñas anteriores ni la clave temporal provista por el sistema. Por favor introduzca una contraseña nueva.' },
+        { status: 400 }
+      );
     }
 
     // 6. Hash new password and update database

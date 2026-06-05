@@ -15,7 +15,7 @@ export default function Hero() {
       opacity: 1,
       pathLength: 1,
       transition: {
-        duration: 2.5,
+        duration: 0.4,
         ease: "easeInOut"
       }
     }
@@ -51,7 +51,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-100 dark:border-blue-900/50 mb-6"
           >
             <Terminal className="w-3.5 h-3.5" />
-            <span>Paramethrix Software Engine</span>
+            <span>Parametrix Software Engine</span>
           </motion.div>
 
           {/* Heading */}
@@ -106,7 +106,7 @@ export default function Hero() {
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
             whileHover={{ scale: 1.03 }}
             className="relative w-full aspect-square max-w-[400px] border border-gray-200/50 dark:border-gray-800/40 rounded-3xl bg-white/40 dark:bg-gray-950/40 backdrop-blur-sm p-8 flex items-center justify-center shadow-2xl"
           >

@@ -8,7 +8,7 @@
   },
   "Hero": {
     "title": "High-End Custom Software Architects",
-    "subtitle": "At Paramethrix we design and build precise digital solutions, optimizing every parameter of your business through robust and scalable technology.",
+    "subtitle": "At Parametrix we design and build precise digital solutions, optimizing every parameter of your business through robust and scalable technology.",
     "cta": "Tell Us About Your Project"
   },
   "Services": {
@@ -61,6 +61,6 @@
     }
   },
   "Footer": {
-    "copyright": "© {year} Paramethrix. All rights reserved."
+    "copyright": "© {year} Parametrix. All rights reserved."
   }
 }

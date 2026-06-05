@@ -14,6 +14,19 @@ export async function PATCH(
       return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
     }
 
+    const userSession = session.user as any;
+    if (userSession.mustChangePassword === true) {
+      return NextResponse.json({ error: 'Debe cambiar su contraseña temporal.' }, { status: 403 });
+    }
+
+    if (userSession.passwordChangedAt) {
+      const passwordChangedAt = new Date(userSession.passwordChangedAt);
+      const daysSinceChange = (Date.now() - passwordChangedAt.getTime()) / (1000 * 60 * 60 * 24);
+      if (daysSinceChange > 365) {
+        return NextResponse.json({ error: 'Su contraseña ha expirado. Por favor actualícela.' }, { status: 403 });
+      }
+    }
+
     const messageId = params.id;
     const { status: newStatus } = await request.json();
 

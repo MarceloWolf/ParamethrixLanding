@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/db';
 
 export async function POST(request: Request) {
   try {
@@ -17,7 +15,7 @@ export async function POST(request: Request) {
     }
 
     // Name regex validation
-    const nameRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑçÇüÜïÏ\s\-\']+$/;
+    const nameRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑçÇüÜïÏàÀèÈêÊëËîÎôÔùÙûÛÿŸãÃõÕâÂêÊôÔ\s\-\']+$/;
     if (
       firstName.length < 2 || firstName.length > 50 || !nameRegex.test(firstName) ||
       lastName.length < 2 || lastName.length > 50 || !nameRegex.test(lastName)

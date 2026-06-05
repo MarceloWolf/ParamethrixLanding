@@ -3,12 +3,27 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../../auth/[...nextauth]/route';
 import { prisma } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: Request) {
   try {
     // 1. Authenticate session
     const session = await getServerSession(authOptions);
     if (!session?.user) {
       return NextResponse.json({ error: 'No autorizado.' }, { status: 401 });
+    }
+
+    const userSession = session.user as any;
+    if (userSession.mustChangePassword === true) {
+      return NextResponse.json({ error: 'Debe cambiar su contraseña temporal.' }, { status: 403 });
+    }
+
+    if (userSession.passwordChangedAt) {
+      const passwordChangedAt = new Date(userSession.passwordChangedAt);
+      const daysSinceChange = (Date.now() - passwordChangedAt.getTime()) / (1000 * 60 * 60 * 24);
+      if (daysSinceChange > 365) {
+        return NextResponse.json({ error: 'Su contraseña ha expirado. Por favor actualícela.' }, { status: 403 });
+      }
     }
 
     // 2. Parse search and filter parameters

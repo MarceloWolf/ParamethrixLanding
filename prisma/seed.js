@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const prisma = new PrismaClient();
 
 async function main() {
-  const username = 'admin@paramethrix.com';
+  const username = 'admin@parametrix.com';
   const tempPassword = 'Ab12345#';
   const passwordHash = await bcrypt.hash(tempPassword, 10);
 

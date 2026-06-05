@@ -8,7 +8,7 @@
   },
   "Hero": {
     "title": "Arquitectos de Software a Medida de Alta Gama",
-    "subtitle": "En Paramethrix diseñamos y construimos soluciones digitales precisas, optimizando cada parámetro de su negocio mediante tecnología robusta y escalable.",
+    "subtitle": "En Parametrix diseñamos y construimos soluciones digitales precisas, optimizando cada parámetro de su negocio mediante tecnología robusta y escalable.",
     "cta": "Cuéntanos tu Proyecto"
   },
   "Services": {
@@ -61,6 +61,6 @@
     }
   },
   "Footer": {
-    "copyright": "© {year} Paramethrix. Todos los derechos reservados."
+    "copyright": "© {year} Parametrix. Todos los derechos reservados."
   }
 }

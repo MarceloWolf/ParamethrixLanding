@@ -162,7 +162,7 @@ export default function AdminDashboard() {
             </svg>
           </div>
           <div>
-            <h1 className="text-sm font-bold text-gray-900 dark:text-white">Paramethrix Backoffice</h1>
+            <h1 className="text-sm font-bold text-gray-900 dark:text-white">Parametrix Backoffice</h1>
             <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Bandeja de Entrada de Leads</p>
           </div>
         </div>

@@ -24,10 +24,44 @@ export const authOptions: AuthOptions = {
           throw new Error('Credenciales incorrectas.');
         }
 
+        // Check if locked out
+        if (user.lockoutUntil && new Date(user.lockoutUntil) > new Date()) {
+          const timeLeft = Math.ceil((new Date(user.lockoutUntil).getTime() - Date.now()) / 1000 / 60);
+          throw new Error(`Cuenta bloqueada temporalmente. Intente de nuevo en ${timeLeft} minutos.`);
+        }
+
         const isValid = await bcrypt.compare(credentials.password, user.passwordHash);
 
         if (!isValid) {
-          throw new Error('Credenciales incorrectas.');
+          const attempts = user.loginAttempts + 1;
+          const updateData: any = { loginAttempts: attempts };
+          
+          if (attempts >= 5) {
+            updateData.lockoutUntil = new Date(Date.now() + 30 * 60 * 1000);
+            updateData.loginAttempts = 0; // Reset counter for after lockout expires
+          }
+          
+          await prisma.adminUser.update({
+            where: { id: user.id },
+            data: updateData
+          });
+
+          if (attempts >= 5) {
+            throw new Error('Cuenta bloqueada por múltiples intentos fallidos. Intente en 30 minutos.');
+          } else {
+            throw new Error('Credenciales incorrectas.');
+          }
+        }
+
+        // Successful login, reset attempts and lockout
+        if (user.loginAttempts > 0 || user.lockoutUntil) {
+          await prisma.adminUser.update({
+            where: { id: user.id },
+            data: {
+              loginAttempts: 0,
+              lockoutUntil: null
+            }
+          });
         }
 
         // Return user data for session
@@ -76,7 +110,7 @@ export const authOptions: AuthOptions = {
     strategy: 'jwt',
     maxAge: 2 * 60 * 60, // 2 hours as specified in functional specs
   },
-  secret: process.env.NEXTAUTH_SECRET || 'supersecretkeyforparamethrixnextauthjwt123',
+  secret: process.env.NEXTAUTH_SECRET || 'supersecretkeyforparametrixnextauthjwt123',
 };
 
 const handler = NextAuth(authOptions);

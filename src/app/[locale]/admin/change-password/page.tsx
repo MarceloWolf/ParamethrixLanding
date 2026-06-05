@@ -107,7 +107,7 @@ export default function ChangePassword() {
           </h2>
           <p className="mt-2 text-center text-xs text-red-600 dark:text-red-400 font-bold max-w-sm">
             {isFirstTime 
-              ? 'Por razones de seguridad de Paramethrix, debe actualizar la contraseña temporal para ingresar.' 
+              ? 'Por razones de seguridad de Parametrix, debe actualizar la contraseña temporal para ingresar.' 
               : isExpired 
                 ? 'Su contraseña ha superado el límite de validez de 365 días. Por favor configure una nueva.' 
                 : 'Actualice sus credenciales administrativas.'}

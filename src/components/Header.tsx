@@ -26,7 +26,7 @@ export default function Header() {
   const handleLocaleChange = (localeCode: string) => {
     const segments = pathname.split('/');
     segments[1] = localeCode;
-    router.push(segments.join('/'));
+    router.push(segments.join('/'), { scroll: false });
     setLangOpen(false);
   };
 
@@ -55,7 +55,7 @@ export default function Header() {
             </svg>
           </div>
           <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white font-sans">
-            Paramethrix
+            Parametrix
           </span>
         </a>
 

@@ -8,7 +8,7 @@
   },
   "Hero": {
     "title": "Architectes de Logiciels sur Mesure Haut de Gamme",
-    "subtitle": "Chez Paramethrix, nous concevons et construisons des solutions numériques précises, optimisant chaque paramètre de votre entreprise grâce à une technologie robuste et évolutive.",
+    "subtitle": "Chez Parametrix, nous concevons et construisons des solutions numériques précises, optimisant chaque paramètre de votre entreprise grâce à une technologie robuste et évolutive.",
     "cta": "Parlez-nous de Votre Projet"
   },
   "Services": {
@@ -61,6 +61,6 @@
     }
   },
   "Footer": {
-    "copyright": "© {year} Paramethrix. Tous droits réservés."
+    "copyright": "© {year} Parametrix. Tous droits réservés."
   }
 }

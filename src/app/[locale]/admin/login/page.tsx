@@ -80,7 +80,7 @@ export default function AdminLogin() {
             </svg>
           </div>
           <h2 className="text-center text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white font-sans">
-            Paramethrix Portal
+            Parametrix Portal
           </h2>
           <p className="mt-2 text-center text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest font-bold">
             Acceso Administrativo
@@ -101,7 +101,7 @@ export default function AdminLogin() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3 text-sm bg-white dark:bg-gray-950 text-gray-950 dark:text-white outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-                placeholder="admin@paramethrix.com"
+                placeholder="admin@parametrix.com"
               />
             </div>
 
