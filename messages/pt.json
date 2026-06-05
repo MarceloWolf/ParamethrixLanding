@@ -1,0 +1,66 @@
+{
+  "Header": {
+    "home": "Início",
+    "services": "Serviços",
+    "projects": "Projetos",
+    "contact": "Contato",
+    "cta": "Iniciar Projeto"
+  },
+  "Hero": {
+    "title": "Arquitetos de Software Sob Medida de Alta Gama",
+    "subtitle": "Na Paramethrix projetamos e construímos soluções digitais precisas, otimizando cada parâmetro do seu negócio por meio de tecnologia robusta e escalável.",
+    "cta": "Conte-nos Seu Projeto"
+  },
+  "Services": {
+    "title": "Nossos Serviços",
+    "subtitle": "Precisão técnica e design de vanguarda aplicados ao crescimento da sua empresa.",
+    "erp": {
+      "title": "Sistemas ERP & Gestão",
+      "desc": "Planejamento de recursos empresariais otimizado para um controle abrangente e eficiente."
+    },
+    "saas": {
+      "title": "Plataformas SaaS",
+      "desc": "Arquiteturas em nuvem escaláveis e de alta disponibilidade prontas para monetização."
+    },
+    "mobile": {
+      "title": "Aplicativos Móveis",
+      "desc": "Experiências móveis fluidas, nativas e multiplataforma com foco no usuário final."
+    },
+    "custom": {
+      "title": "Software Sob Medida",
+      "desc": "Desenvolvimento de integrações complexas e algoritmos projetados para desafios específicos."
+    }
+  },
+  "Projects": {
+    "title": "Casos de Sucesso",
+    "subtitle": "Soluções de software de precisão que transformaram organizações líderes."
+  },
+  "Contact": {
+    "title": "Contate-nos",
+    "subtitle": "Comece a transformar seu negócio hoje.",
+    "firstName": "Nome",
+    "lastName": "Sobrenome",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "message": "Mensagem",
+    "placeholderFirstName": "Digite seu nome",
+    "placeholderLastName": "Digite seu sobrenome",
+    "placeholderEmail": "exemplo@dominio.com",
+    "placeholderPhone": "Número de telefone",
+    "placeholderMessage": "Escreva sua consulta aqui...",
+    "submit": "Enviar Mensagem",
+    "submitting": "Processando...",
+    "success": "Mensagem enviada com sucesso! Entraremos em contato em breve.",
+    "charsRemaining": "{count} caracteres restantes",
+    "errors": {
+      "required": "Este campo é obrigatório",
+      "nameFormat": "Apenas letras e espaços são permitidos (incluindo acentos, ñ, ç)",
+      "emailFormat": "Insira um endereço de e-mail válido (exemplo: usuario@dominio.com)",
+      "phoneFormat": "Comprimento de telefone inválido para o país selecionado",
+      "messageLimit": "A mensagem não pode exceder 2000 caracteres"
+    }
+  },
+  "Footer": {
+    "copyright": "© {year} Paramethrix. Todos os direitos reservados."
+  }
+}

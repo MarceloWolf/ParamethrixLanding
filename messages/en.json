@@ -1,0 +1,66 @@
+{
+  "Header": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "contact": "Contact",
+    "cta": "Start Project"
+  },
+  "Hero": {
+    "title": "High-End Custom Software Architects",
+    "subtitle": "At Paramethrix we design and build precise digital solutions, optimizing every parameter of your business through robust and scalable technology.",
+    "cta": "Tell Us About Your Project"
+  },
+  "Services": {
+    "title": "Our Services",
+    "subtitle": "Technical precision and cutting-edge design applied to your business growth.",
+    "erp": {
+      "title": "ERP & Management Systems",
+      "desc": "Enterprise resource planning optimized for comprehensive and efficient control."
+    },
+    "saas": {
+      "title": "SaaS Platforms",
+      "desc": "Scalable, high-availability cloud architectures ready for monetization."
+    },
+    "mobile": {
+      "title": "Mobile Applications",
+      "desc": "Fluid native and cross-platform mobile experiences focused on the end-user."
+    },
+    "custom": {
+      "title": "Custom Software",
+      "desc": "Development of complex integrations and algorithms designed for specific challenges."
+    }
+  },
+  "Projects": {
+    "title": "Success Stories",
+    "subtitle": "Precision software solutions that transformed leading organizations."
+  },
+  "Contact": {
+    "title": "Contact Us",
+    "subtitle": "Start transforming your business today.",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "message": "Message",
+    "placeholderFirstName": "Enter your first name",
+    "placeholderLastName": "Enter your last name",
+    "placeholderEmail": "example@domain.com",
+    "placeholderPhone": "Phone number",
+    "placeholderMessage": "Write your inquiry here...",
+    "submit": "Send Message",
+    "submitting": "Processing...",
+    "success": "Message sent successfully! We will get in touch soon.",
+    "charsRemaining": "{count} characters remaining",
+    "errors": {
+      "required": "This field is required",
+      "nameFormat": "Only letters and spaces are allowed (including accents, ñ, ç)",
+      "emailFormat": "Please enter a valid email address (example: user@domain.com)",
+      "phoneFormat": "Invalid phone length for the selected country",
+      "messageLimit": "Message cannot exceed 2000 characters"
+    }
+  },
+  "Footer": {
+    "copyright": "© {year} Paramethrix. All rights reserved."
+  }
+}

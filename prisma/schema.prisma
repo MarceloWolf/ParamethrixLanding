@@ -1,0 +1,51 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model AdminUser {
+  id                 String             @id @default(uuid())
+  username           String             @unique
+  passwordHash       String
+  role               String             @default("admin")
+  mustChangePassword Boolean            @default(true)
+  passwordChangedAt  DateTime           @default(now())
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  passwordHistories  PasswordHistory[]
+
+  @@map("admin_users")
+}
+
+model PasswordHistory {
+  id           String    @id @default(uuid())
+  userId       String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  user         AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_histories")
+}
+
+model ContactMessage {
+  id               String   @id @default(uuid())
+  firstName        String
+  lastName         String
+  email            String
+  phoneCountryCode String
+  phoneNumber      String
+  message          String
+  status           String   @default("unread") // "unread", "read", "replied"
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+  @@map("contact_messages")
+}
